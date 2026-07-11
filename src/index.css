@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom scrollbar for the left control panel */
+.custom-sidebar-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-sidebar-scrollbar::-webkit-scrollbar-track {
+  background: #121214; /* Sleek dark track matches background perfectly */
+}
+
+.custom-sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: #2D2D31; /* Subtle slate gray handle */
+  border-radius: 4px;
+}
+
+.custom-sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #2563eb; /* Vivid blue on hover matching the active selections */
+}
+
+/* Firefox fallback compatibility */
+.custom-sidebar-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2D2D31 #121214;
+}
+
+/* Elegant scrollbar style for all child list views */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #2a2a2d;
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Extinguishing/cooling animation for panels undocking from the dock zone */
+@keyframes undock-glow-fade {
+  0% {
+    background-color: rgba(8, 47, 73, 0.9);
+    border-color: rgba(6, 182, 212, 0.7);
+    color: #cffafe;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.45);
+    outline: 1px solid rgba(6, 182, 212, 0.25);
+  }
+  100% {
+    background-color: #151518;
+    border-color: #27272a;
+    color: #d4d4d8;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    outline: 1px solid transparent;
+  }
+}
+
+.animate-undock-glow-fade {
+  animation: undock-glow-fade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

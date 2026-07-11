@@ -1,0 +1,8 @@
+{
+  "name": "Remix3: 3D Model Viewer",
+  "description": "A web-based 3D model viewer supporting FBX and GLB/GLTF formats with style modes (shaded, wireframe, vertices), camera angles, and model transforms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

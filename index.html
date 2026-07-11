@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Safe guard against libraries attempting to redefine window.fetch in environments where it only has a getter
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var fetchContainer = { value: originalFetch };
+          
+          // Try deleting the property to bypass descriptor lock (works on some environments)
+          try { delete window.fetch; } catch(e) {}
+          try { delete Window.prototype.fetch; } catch(e) {}
+
+          // Define as a configurable property with getter AND setter on window
+          Object.defineProperty(window, 'fetch', {
+            get: function() { return fetchContainer.value; },
+            set: function(v) { fetchContainer.value = v; },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn('Failed to define fetch setter on window直接:', e);
+          try {
+            // Fallback: define on the prototype chain
+            Object.defineProperty(Window.prototype, 'fetch', {
+              get: function() { return fetchContainer.value; },
+              set: function(v) { fetchContainer.value = v; },
+              configurable: true,
+              enumerable: true
+            });
+          } catch (e2) {
+            console.warn('Failed to define fetch setter on Window.prototype:', e2);
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
